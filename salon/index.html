@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lune – Coiffure</title>
+<meta name="description" content="Maison Lune, salon de coiffure et couleur à Montmartre, Paris 18e. Coupes, balayages, soins. Prise de rendez-vous en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, a little glamorous; a salon that listens
+   IDEA: a rising moon over flowing hair, the salon's name made visible
+   PICTURE: a large blush moon crossed by long waves of hair, a pair of scissors
+   COLOUR and TYPE: deep plum ground, blush, coral accent; Gloock + Manrope
+   LAYOUT: plum hero, booking tool as the centrepiece, prices, visit info, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8f6,#1a0b19);--ink:light-dark(#2a0f28,#fbeaf0);--soft:light-dark(#76546f,#c9a9c2);
+  --plum:#3a1436;--plum2:#55204f;--blush:#f7d6d2;--coral:#ff5b4a;--card:light-dark(#fff,#2a1228);--line:light-dark(#efdcdc,#45203f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-family:Gloock,serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+.nav nav a:hover{background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:var(--plum);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(48px,6vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,74px)}
+.hero .lead{font-size:18px;color:#ecd3e4;max-width:32em;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;aspect-ratio:1/0.92;border-radius:28px;overflow:hidden;background:var(--plum2)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{animation:sway 7s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes sway{to{transform:translateX(-18px)}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--bg);padding:22px max(3vw,16px)}
+.facts b{display:block;font-family:Gloock,serif;font-size:22px;font-weight:400}
+.facts span{color:var(--soft);font-size:15px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
+.step{margin:0 0 10px;font-weight:700;font-size:15px;color:var(--soft)}
+.svc{display:grid;gap:10px;margin-bottom:28px}
+.svc button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:60px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Manrope,sans-serif;cursor:pointer}
+.svc button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 22%,transparent)}
+.svc .n{font-weight:700}.svc .d{color:var(--soft);font-size:14px}
+.svc .p{margin-left:auto;font-weight:700;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;width:72px;min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:14px Manrope,sans-serif;cursor:pointer;display:grid;place-content:center;line-height:1.2}
+.days button b{font-size:20px}
+.days button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.days button:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.slots button:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.sum{background:var(--plum);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);align-self:start;position:sticky;top:88px}
+.sum h3{font-size:28px;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px}
+.sum dt{color:#d9b9d1}.sum dd{margin:0;text-align:right;font-weight:700}
+.sum input{width:100%;font:16px Manrope,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:0;margin-bottom:10px;background:#fff;color:#2a0f28}
+.sum .btn{width:100%}
+.ok{margin-top:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,.12);display:none}
+.ok.show{display:block}
+.hint{font-size:13px;color:#d9b9d1;margin-top:10px}
+/* prices */
+.prices{background:light-dark(#fbeceb,#221020)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+.cols h3{font-size:24px;margin-bottom:8px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{margin-left:auto;font-weight:700;white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+.visit .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.hours{width:100%;border-collapse:collapse;margin-top:16px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours .today td{font-weight:700;color:var(--coral)}
+footer{background:#1a0b19;color:#d9b9d1;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.demo{opacity:.75;font-size:13px}
+@media(max-width:860px){.hero .wrap,.book,.visit .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.nav nav{display:none}.sum{position:static}}
+@media(max-width:480px){.nav .btn{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#f7d6d2"/><circle cx="18" cy="9" r="10" fill="#3a1436"/></svg>Maison Lune</a>
+    <nav aria-label="Navigation principale"><a href="#rdv">Rendez-vous</a><a href="#tarifs">Tarifs</a><a href="#infos">Infos</a></nav>
+    <a class="btn coral" href="#rdv">Prendre rendez-vous</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Coiffure & couleur sur mesure, à Montmartre</h1>
+      <p class="lead">Coupes, balayages lumineux et soins profonds, avec un vrai temps d'écoute avant chaque prestation. Réservez en ligne en moins d'une minute, sans appeler.</p>
+      <div class="cta"><a class="btn coral" href="#rdv">Prendre rendez-vous</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
+    </div>
+    <div class="pic" role="img" aria-label="Illustration d'une lune rose traversée de longues mèches de cheveux et d'une paire de ciseaux">
+      <svg viewBox="0 0 600 552" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="moon" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffeae6"/><stop offset=".7" stop-color="#f7d6d2"/><stop offset="1" stop-color="#e6a9b0"/></radialGradient>
+          <linearGradient id="hair" x1="0" x2="1"><stop offset="0" stop-color="#ff5b4a"/><stop offset="1" stop-color="#b8325f"/></linearGradient>
+          <linearGradient id="hair2" x1="0" x2="1"><stop offset="0" stop-color="#7a2a6e"/><stop offset="1" stop-color="#2a0f28"/></linearGradient>
+          <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9b7c4"/></linearGradient>
+        </defs>
+        <rect width="600" height="552" fill="#55204f"/>
+        <g fill="#fff" opacity=".7"><circle cx="70" cy="70" r="2"/><circle cx="520" cy="60" r="2.5"/><circle cx="560" cy="200" r="1.5"/><circle cx="110" cy="210" r="1.5"/><circle cx="460" cy="120" r="1.5"/></g>
+        <circle cx="300" cy="250" r="190" fill="url(#moon)"/>
+        <circle cx="240" cy="190" r="26" fill="#eebcbd" opacity=".55"/><circle cx="360" cy="320" r="16" fill="#eebcbd" opacity=".55"/>
+        <g class="wave">
+          <path d="M-40 330 C80 260 180 400 300 330 S520 260 660 330 L660 380 C520 310 420 440 300 380 S80 320 -40 390z" fill="url(#hair2)"/>
+          <path d="M-40 380 C100 300 200 460 320 390 S540 330 660 400 L660 450 C540 380 430 500 320 440 S100 360 -40 440z" fill="url(#hair)"/>
+          <path d="M-40 440 C90 380 210 520 330 450 S540 400 660 470 L660 560 L-40 560z" fill="#2a0f28"/>
+          <path d="M-20 360 C100 300 200 420 310 356" fill="none" stroke="#ff9d8a" stroke-width="3" opacity=".7"/>
+          <path d="M20 412 C140 350 230 480 340 418" fill="none" stroke="#ffc1b5" stroke-width="3" opacity=".6"/>
+        </g>
+        <g transform="translate(478 28) rotate(32) scale(1.45)">
+          <path d="M0 0 L16 120 L28 120 Z" fill="url(#steel)"/>
+          <path d="M40 0 L24 120 L12 120 Z" fill="#e7dbe3"/>
+          <circle cx="20" cy="118" r="5" fill="#2a0f28"/>
+          <circle cx="2" cy="150" r="17" fill="none" stroke="#ff5b4a" stroke-width="8"/>
+          <circle cx="38" cy="150" r="17" fill="none" stroke="#ff5b4a" stroke-width="8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div><b>Diagnostic offert</b><span>On prend le temps d'en parler avant de couper</span></div>
+  <div><b>Produits respectueux</b><span>Colorations sans ammoniaque sur demande</span></div>
+  <div><b>Ouvert tard</b><span>Jusqu'à 20h le jeudi et le vendredi</span></div>
+</div>
+
+<section class="band" id="rdv">
+  <div class="wrap">
+    <h2>Prendre rendez-vous</h2>
+    <div class="book">
+      <div>
+        <p class="step">1. Choisissez une prestation</p>
+        <div class="svc" id="svc"></div>
+        <p class="step">2. Choisissez un jour</p>
+        <div class="days" id="days"></div>
+        <p class="step">3. Choisissez un horaire</p>
+        <div class="slots" id="slots"></div>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3>Votre rendez-vous</h3>
+        <dl><dt>Prestation</dt><dd id="sSvc">–</dd><dt>Durée</dt><dd id="sDur">–</dd><dt>Date</dt><dd id="sDay">–</dd><dt>Heure</dt><dd id="sTime">–</dd><dt>Prix</dt><dd id="sPrice">–</dd></dl>
+        <form id="form">
+          <input id="name" placeholder="Prénom et nom" autocomplete="name" required aria-label="Prénom et nom">
+          <input id="phone" type="tel" placeholder="Téléphone" autocomplete="tel" required aria-label="Téléphone">
+          <button class="btn coral" id="go" type="submit" disabled>Confirmer le rendez-vous</button>
+        </form>
+        <div class="ok" id="ok" role="status"></div>
+        <p class="hint">Annulation gratuite jusqu'à 24 h avant. Paiement au salon.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band prices" id="tarifs">
+  <div class="wrap">
+    <h2>Tarifs</h2>
+    <div class="cols" id="cols"></div>
+    <p class="note">Les tarifs couleur peuvent varier selon la longueur des cheveux ; le prix exact vous est confirmé avant de commencer.</p>
+  </div>
+</section>
+
+<section class="band visit" id="infos">
+  <div class="wrap">
+    <div>
+      <h2>Nous trouver</h2>
+      <p style="font-size:17px;margin-top:16px"><b>27 rue Lepic, 75018 Paris</b><br>Métro Abbesses (ligne 12) ou Blanche (ligne 2)</p>
+      <p style="font-size:17px">Téléphone : <a href="tel:+33198765432">01 98 76 54 32</a></p>
+    </div>
+    <div>
+      <h2>Horaires</h2>
+      <table class="hours" id="hours"></table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:Gloock,serif;font-size:20px;color:#fff">Maison Lune</b><br>Coiffure & couleur · Paris 18e</div>
+    <div>27 rue Lepic, 75018 Paris<br>01 98 76 54 32</div>
+    <div class="demo">Site de démonstration – salon fictif.<br>Conception et développement : votre développeur web.</div>
+  </div>
+</footer>
+
+<script>
+{
+const SVC=[
+  {id:'cf',cat:'Femme',n:'Coupe & brushing',d:60,p:55},
+  {id:'br',cat:'Femme',n:'Brushing',d:40,p:32},
+  {id:'cr',cat:'Couleur',n:'Couleur racines',d:75,p:58},
+  {id:'ba',cat:'Couleur',n:'Balayage + coupe',d:150,p:125},
+  {id:'ch',cat:'Homme & enfant',n:'Coupe homme',d:30,p:28},
+  {id:'ce',cat:'Homme & enfant',n:'Coupe enfant (−12 ans)',d:30,p:18},
+  {id:'so',cat:'Couleur',n:'Soin profond',d:20,p:25}
+];
+const HOURS=[["Lundi",null],["Mardi",[10,19]],["Mercredi",[10,19]],["Jeudi",[10,20]],["Vendredi",[10,20]],["Samedi",[9,18]],["Dimanche",null]];
+const $=id=>document.getElementById(id);
+const st={svc:null,day:null,time:null};
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>`${Math.floor(m/60)}h${pad(m%60)}`;
+const dur=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+pad(m%60):''}`:`${m} min`;
+
+$('svc').innerHTML=SVC.filter(s=>s.id!=='so').map(s=>`<button type="button" data-id="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span><br><span class="d">${dur(s.d)}</span></span><span class="p">${s.p} €</span></button>`).join('');
+const cats=[...new Set(SVC.map(s=>s.cat))];
+$('cols').innerHTML=cats.map(c=>`<div><h3>${c}</h3>${SVC.filter(s=>s.cat===c).map(s=>`<div class="row"><span>${s.n}</span><span>${s.p} €</span></div>`).join('')}</div>`).join('');
+
+const now=new Date(),days=[];
+for(let i=0;i<14&&days.length<10;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(d)}
+$('days').innerHTML=days.map((d,i)=>{const h=HOURS[(d.getDay()+6)%7][1];return `<button type="button" data-i="${i}" aria-pressed="false" ${h?'':'disabled'}>${d.toLocaleDateString('fr-FR',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('fr-FR',{month:'short'})}</button>`}).join('');
+
+// pseudo-random "already booked" slots so the demo looks alive, stable per day
+const taken=(d,m)=>((d.getDate()*31+m/30*17)%7)<2;
+function renderSlots(){
+  const box=$('slots');
+  if(st.day===null){box.innerHTML='<p style="color:var(--soft);margin:0;grid-column:1/-1">Choisissez d’abord un jour.</p>';return}
+  const d=days[st.day],h=HOURS[(d.getDay()+6)%7][1],len=st.svc?st.svc.d:30,out=[];
+  const isToday=d.toDateString()===now.toDateString(),nowM=now.getHours()*60+now.getMinutes();
+  for(let m=h[0]*60;m+len<=h[1]*60;m+=30){const off=taken(d,m)||(isToday&&m<nowM+60);out.push(`<button type="button" data-m="${m}" aria-pressed="${st.time===m}" ${off?'disabled':''}>${hm(m)}</button>`)}
+  box.innerHTML=out.length?out.join(''):'<p style="margin:0;grid-column:1/-1">Plus de créneau ce jour-là.</p>';
+}
+function sum(){
+  $('sSvc').textContent=st.svc?st.svc.n:'–';$('sDur').textContent=st.svc?dur(st.svc.d):'–';$('sPrice').textContent=st.svc?st.svc.p+' €':'–';
+  $('sDay').textContent=st.day!==null?days[st.day].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'–';
+  $('sTime').textContent=st.time!==null?hm(st.time):'–';
+  $('go').disabled=!(st.svc&&st.day!==null&&st.time!==null);
+}
+$('svc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.svc=SVC.find(s=>s.id===b.dataset.id);st.time=null;for(const x of $('svc').children)x.setAttribute('aria-pressed',x===b);renderSlots();sum()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.day=+b.dataset.i;st.time=null;for(const x of $('days').children)x.setAttribute('aria-pressed',x===b);renderSlots();sum()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.time=+b.dataset.m;for(const x of $('slots').children)x.setAttribute('aria-pressed',x===b);sum()});
+$('form').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');ok.textContent=`Merci ${$('name').value} ! ${st.svc.n}, ${$('sDay').textContent} à ${hm(st.time)} : c’est noté. Un SMS de confirmation vous sera envoyé. (Démonstration : rien n’est réellement envoyé.)`;ok.classList.add('show')});
+
+const dow=(now.getDay()+6)%7;
+$('hours').innerHTML=HOURS.map(([d,h],i)=>`<tr class="${i===dow?'today':''}"><td>${d}${i===dow?' (aujourd’hui)':''}</td><td>${h?`${h[0]}h – ${h[1]}h`:'Fermé'}</td></tr>`).join('');
+renderSlots();sum();
+}
+</script>
+</body>
+</html>

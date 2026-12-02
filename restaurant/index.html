@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bab Azur – Restaurant</title>
+<meta name="description" content="Bab Azur, cuisine marocaine faite maison à Paris 11e. Tajines, couscous, pastilla. Réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, generous, a neighbourhood table you want to sit at
+   IDEA: the blue door of a riad, opening onto a tiled courtyard
+   PICTURE: a big tajine on a zellige star field, steam rising
+   COLOUR and TYPE: Majorelle blue ground, white, lemon accent; Young Serif + Work Sans
+   LAYOUT: blue hero band, menu with tabs, hours + booking side by side, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#0e1435);--ink:light-dark(#15193a,#eef0fb);--soft:light-dark(#5a5f80,#aab0d6);
+  --blue:#2b47c9;--blue2:#1d34a3;--lemon:#ffd21f;--card:light-dark(#fff,#161d48);--line:light-dark(#e4e5ee,#2a3368)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-family:"Young Serif",serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+.nav nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px "Work Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.lemon{background:var(--lemon);color:#15193a}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(48px,6vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p.lead{font-size:18px;max-width:34em;color:#dfe5ff;margin:18px 0 26px}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:20px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7CF29A}
+.dot.off{background:#ff8a7a}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative;aspect-ratio:1/0.9;border-radius:28px;overflow:hidden;background:var(--blue2)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.steam path{animation:rise 4s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-30px)}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.5}html{scroll-behavior:auto}}
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--bg);padding:22px max(3vw,16px)}
+.facts b{display:block;font-family:"Young Serif",serif;font-size:22px;font-weight:400}
+.facts span{color:var(--soft);font-size:15px}
+/* menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "Work Sans",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:20px}
+.item p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.item .price{margin-left:auto;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font:600 12px "Work Sans",sans-serif;background:var(--lemon);color:#15193a;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+/* visit */
+.visit{background:light-dark(#eef1fd,#121a44)}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+.hours{width:100%;border-collapse:collapse;margin:18px 0 24px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:600;color:var(--blue)}
+:root[data-theme=dark] .hours tr.today td{color:var(--lemon)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hours tr.today td{color:var(--lemon)}}
+.addr{font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px rgba(20,30,90,.08)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:16px "Work Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+.ok{display:none;margin-top:16px;padding:16px;border-radius:12px;background:light-dark(#e7f8ec,#123526);color:light-dark(#145a2c,#9ef0b8)}
+.ok.show{display:block}
+footer{background:#15193a;color:#c9cdee;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.demo{opacity:.75;font-size:13px}
+@media(max-width:800px){
+  .hero .wrap,.visit .wrap{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .nav nav{display:none}
+}
+@media(max-width:480px){form{grid-template-columns:1fr}.nav .btn{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 26V12a10 10 0 0 1 20 0v14z" fill="#ffd21f"/><path d="M9 26V13a5 5 0 0 1 10 0v13z" fill="#2b47c9"/></svg>Bab Azur</a>
+    <nav aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#infos">Horaires & accès</a><a href="#reserver">Réserver</a></nav>
+    <a class="btn lemon" href="#reserver">Réserver une table</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusText">Horaires du jour</span></div>
+      <h1>La cuisine marocaine de famille, au cœur du 11e</h1>
+      <p class="lead">Tajines mijotés pendant des heures, couscous du vendredi, pastilla croustillante et thé à la menthe servi comme à la maison. Tout est préparé ici, chaque jour, avec des produits frais.</p>
+      <div class="cta"><a class="btn lemon" href="#reserver">Réserver une table</a><a class="btn ghost" href="#carte">Voir la carte</a></div>
+    </div>
+    <div class="pic" role="img" aria-label="Illustration d'un tajine fumant sur un fond de zellige bleu">
+      <svg viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="z" width="90" height="90" patternUnits="userSpaceOnUse">
+            <rect width="90" height="90" fill="#1d34a3"/>
+            <path d="M45 8l10 27 27 10-27 10-10 27-10-27-27-10 27-10z" fill="#2b47c9"/>
+            <circle cx="45" cy="45" r="7" fill="#ffd21f" opacity=".85"/>
+            <path d="M0 0l12 12M90 0L78 12M0 90l12-12M90 90L78 78" stroke="#3d5be0" stroke-width="3"/>
+          </pattern>
+          <radialGradient id="glow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#ffd21f" stop-opacity=".35"/><stop offset="1" stop-color="#ffd21f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#e0653a"/><stop offset=".55" stop-color="#c84a23"/><stop offset="1" stop-color="#8f2f14"/></linearGradient>
+          <linearGradient id="plate" x1="0" x2="1"><stop offset="0" stop-color="#f6d9b0"/><stop offset="1" stop-color="#d6a874"/></linearGradient>
+        </defs>
+        <rect width="600" height="540" fill="url(#z)"/>
+        <rect width="600" height="540" fill="url(#glow)"/>
+        <ellipse cx="300" cy="455" rx="230" ry="38" fill="#0c1a66" opacity=".55"/>
+        <ellipse cx="300" cy="420" rx="225" ry="52" fill="#9b4b25"/>
+        <ellipse cx="300" cy="408" rx="225" ry="52" fill="url(#plate)"/>
+        <ellipse cx="300" cy="402" rx="190" ry="38" fill="#f9e7c9"/>
+        <path d="M300 112 C292 112 288 130 284 150 C250 230 168 300 140 392 Q300 440 460 392 C432 300 350 230 316 150 C312 130 308 112 300 112z" fill="url(#lid)"/>
+        <path d="M300 112 C292 112 288 130 284 150 C258 210 214 262 184 320 Q230 340 250 300 C270 240 292 180 300 112z" fill="#f2875a" opacity=".55"/>
+        <path d="M152 372 Q300 412 448 372" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/>
+        <path d="M196 312 Q300 340 404 312" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+        <circle cx="300" cy="106" r="16" fill="#e0653a"/><circle cx="294" cy="100" r="5" fill="#f9a27c"/>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+          <path d="M260 92 q-16 -24 0 -48 q16 -24 0 -44"/><path d="M300 78 q-16 -24 0 -48 q16 -24 0 -40"/><path d="M340 92 q-16 -24 0 -48 q16 -24 0 -44"/>
+        </g>
+        <g fill="#ffd21f"><circle cx="92" cy="410" r="14"/><circle cx="118" cy="428" r="11"/><circle cx="510" cy="420" r="13"/></g>
+        <g fill="#5aa64a"><ellipse cx="478" cy="430" rx="16" ry="7" transform="rotate(-25 478 430)"/><ellipse cx="74" cy="432" rx="16" ry="7" transform="rotate(20 74 432)"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div><b>Fait maison</b><span>Tout est cuisiné sur place, chaque matin</span></div>
+  <div><b>Options végétariennes</b><span>Couscous et tajines aux légumes du marché</span></div>
+  <div><b>Sur place ou à emporter</b><span>Commandez par téléphone, prêt en 20 minutes</span></div>
+</div>
+
+<section class="band" id="carte">
+  <div class="wrap">
+    <h2>La carte</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu" id="menu" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band visit" id="infos">
+  <div class="wrap">
+    <div>
+      <h2>Horaires & accès</h2>
+      <table class="hours" id="hours"></table>
+      <p class="addr"><b>48 rue Saint-Maur, 75011 Paris</b><br>Métro Rue Saint-Maur ou Parmentier (ligne 3)</p>
+      <p class="addr">Téléphone : <a href="tel:+33123456789">01 23 45 67 89</a></p>
+    </div>
+    <div class="card" id="reserver">
+      <h2>Réserver une table</h2>
+      <p style="color:var(--soft);margin:8px 0 0">Nous confirmons votre réservation par SMS dans l'heure. Pour les groupes de plus de 8 personnes, appelez-nous.</p>
+      <form id="book">
+        <label>Date<input type="date" id="date" required></label>
+        <label>Heure<select id="time" required></select></label>
+        <label>Nombre de personnes<select id="people"></select></label>
+        <label>Prénom et nom<input id="name" autocomplete="name" required></label>
+        <label class="full">Téléphone<input id="phone" type="tel" autocomplete="tel" required></label>
+        <button class="btn lemon full" type="submit">Demander la réservation</button>
+      </form>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:'Young Serif',serif;font-size:20px;color:#fff">Bab Azur</b><br>Cuisine marocaine · Paris 11e</div>
+    <div>48 rue Saint-Maur, 75011 Paris<br>01 23 45 67 89</div>
+    <div class="demo">Site de démonstration – restaurant fictif.<br>Conception et développement : votre développeur web.</div>
+  </div>
+</footer>
+
+<script>
+{
+const MENU={
+  "Entrées":[["Harira","Soupe de tomates, lentilles et pois chiches, coriandre fraîche","7 €"],["Zaalouk","Caviar d'aubergines fumées au cumin, pain maison","8 €",1],["Briouates au fromage","Feuilles croustillantes, fromage frais et menthe","9 €",1],["Salade marocaine","Tomates, concombre, oignon rouge, huile d'olive","7 €",1]],
+  "Plats":[["Tajine poulet, citron confit & olives","Le classique, mijoté trois heures","19 €"],["Couscous royal","Agneau, poulet, merguez, légumes et bouillon","23 €"],["Tajine kefta aux œufs","Boulettes épicées, sauce tomate, œufs fondants","17 €"],["Pastilla au poulet","Amandes, cannelle et sucre glace, la fierté de la maison","21 €"],["Couscous aux sept légumes","Bouillon parfumé, pois chiches et raisins","16 €",1]],
+  "Desserts":[["Cornes de gazelle","Pâte d'amande à la fleur d'oranger, trois pièces","6 €",1],["Msemen, miel & amlou","Crêpe feuilletée tiède, beurre d'amande","6 €",1],["Oranges à la cannelle","Fraîches, eau de fleur d'oranger","5 €",1]],
+  "Boissons":[["Thé à la menthe","Servi en théière, à volonté pour la table","3,50 €"],["Citronnade maison","Citron, menthe, gingembre","4 €"],["Jus d'avocat","Avocat, lait, une touche de fleur d'oranger","5 €"]]
+};
+const HOURS=[["Lundi",null],["Mardi",[[12,0,14,30],[19,0,22,30]]],["Mercredi",[[12,0,14,30],[19,0,22,30]]],["Jeudi",[[12,0,14,30],[19,0,22,30]]],["Vendredi",[[12,0,14,30],[19,0,23,0]]],["Samedi",[[12,0,15,0],[19,0,23,0]]],["Dimanche",[[12,0,15,30]]]];
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const cats=Object.keys(MENU);
+function show(c){
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.c===c);
+  menu.innerHTML=MENU[c].map(([n,d,p,v])=>`<div class="item"><div><h3>${n}${v?'<span class="tag">Végé</span>':''}</h3><p>${d}</p></div><span class="price">${p}</span></div>`).join('');
+}
+tabs.innerHTML=cats.map(c=>`<button class="tab" role="tab" data-c="${c}">${c}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.c)});
+show("Plats");
+
+const pad=n=>String(n).padStart(2,'0');
+const fmt=r=>`${r[0]}h${r[1]?pad(r[1]):''} – ${r[2]}h${r[3]?pad(r[3]):''}`;
+const now=new Date(),dow=(now.getDay()+6)%7;
+document.getElementById('hours').innerHTML=HOURS.map(([d,s],i)=>`<tr class="${i===dow?'today':''}"><td>${d}${i===dow?' (aujourd’hui)':''}</td><td>${s?s.map(fmt).join(' · '):'Fermé'}</td></tr>`).join('');
+const mins=now.getHours()*60+now.getMinutes(),today=HOURS[dow][1];
+const open=today&&today.some(r=>mins>=r[0]*60+r[1]&&mins<r[2]*60+r[3]);
+document.getElementById('dot').classList.toggle('off',!open);
+document.getElementById('statusText').textContent=open?'Ouvert en ce moment':(today?'Fermé pour le moment · ouvert aujourd’hui '+today.map(fmt).join(' et '):'Fermé le lundi · à demain !');
+
+const date=document.getElementById('date'),time=document.getElementById('time'),people=document.getElementById('people');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+date.min=iso(now);date.value=iso(now);
+people.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('');
+function slots(){
+  const [y,m,d]=date.value.split('-').map(Number);const day=new Date(y,m-1,d);const s=HOURS[(day.getDay()+6)%7][1];
+  if(!s){time.innerHTML='<option value="">Fermé ce jour</option>';return}
+  const out=[];for(const r of s)for(let t=r[0]*60+r[1];t<=r[2]*60+r[3]-60;t+=30)out.push(`${Math.floor(t/60)}h${pad(t%60)}`);
+  time.innerHTML=out.map(t=>`<option>${t}</option>`).join('');
+}
+date.addEventListener('change',slots);slots();
+document.getElementById('book').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=document.getElementById('ok');
+  if(!time.value){ok.textContent='Le restaurant est fermé ce jour-là : choisissez une autre date.';ok.classList.add('show');return}
+  const [y,m,d]=date.value.split('-').map(Number);
+  const when=new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  ok.textContent=`Merci ${document.getElementById('name').value} ! Votre demande pour ${people.value} personne(s), le ${when} à ${time.value}, est bien notée. (Démonstration : aucune demande n’est réellement envoyée.)`;
+  ok.classList.add('show');
+});
+}
+</script>
+</body>
+</html>
