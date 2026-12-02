@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauté Time – Maquette</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, friendly, a little glossy; the salon regulars come back to
+   IDEA: a row of polish bottles on the counter, the shop window of a nail bar
+   PICTURE: three lacquer bottles with highlights on a nude shelf, one drip of colour
+   COLOUR and TYPE: raspberry lacquer, soft nude, near-black; Fraunces + Inter
+   LAYOUT: proposal banner, hero, services grid with booking, reviews band, visit, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf8,#170d11);--ink:light-dark(#1d1216,#f8ecef);--soft:light-dark(#6e5860,#c5aab3);
+  --rasp:#c2185b;--rasp2:#8e0f42;--nude:#f3e0d8;--card:light-dark(#fff,#24141a);--line:light-dark(#f0dfe0,#3a2129)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.proposal{background:#1d1216;color:#f3e0d8;font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-family:Fraunces,serif;font-size:24px;text-decoration:none}
+.logo span{color:var(--rasp)}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+.nav nav a:hover{background:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--rasp);color:#fff}
+.btn.main:hover{background:var(--rasp2)}
+.btn.line{box-shadow:inset 0 0 0 2px var(--rasp);color:var(--rasp)}
+:root[data-theme=dark] .btn.line{color:#ff7fae;box-shadow:inset 0 0 0 2px #ff7fae}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+.hero{background:var(--nude);color:#1d1216}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px)}
+.hero .lead{font-size:18px;color:#5b434b;max-width:32em;margin:18px 0 24px}
+.stars{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 10px;font-weight:600;font-size:15px;margin-bottom:20px;box-shadow:0 4px 14px rgba(120,30,60,.1)}
+.stars b{color:var(--rasp);font-size:18px;letter-spacing:1px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.line{color:var(--rasp2);box-shadow:inset 0 0 0 2px var(--rasp2)}
+.pic{position:relative;aspect-ratio:1/0.86;border-radius:28px;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.shine{animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,70%,100%{opacity:.85}80%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.shine{animation:none}html{scroll-behavior:auto}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.svc svg{width:44px;height:44px}
+.svc h3{font-size:24px}
+.svc ul{margin:0;padding-left:18px;color:var(--soft)}
+.svc .btn{margin-top:auto;align-self:flex-start}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+.reviews{background:var(--rasp);color:#fff}
+.reviews .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.big{font-family:Fraunces,serif;font-size:clamp(72px,11vw,140px);line-height:1}
+.big small{font-size:.35em}
+.reviews p{font-size:19px;max-width:36em;margin:10px 0 22px;color:#ffe3ee}
+.reviews .btn{background:#fff;color:var(--rasp2)}
+.visit .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.visit p{font-size:17px}
+.hours{width:100%;border-collapse:collapse;margin-top:14px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--soft)}
+footer{background:#1d1216;color:#d8c2c9;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.visit .wrap,.reviews .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.nav nav{display:none}.nav .btn{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="proposal">Maquette proposée à Beauté Time – non officielle, non publiée. Textes, photos et couleurs entièrement modifiables.</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Beauté <span>Time</span></a>
+    <nav aria-label="Navigation principale"><a href="#prestations">Prestations</a><a href="#avis">Avis</a><a href="#acces">Accès</a></nav>
+    <a class="btn main" href="https://www.treatwell.fr/en/place/beaute-time/">Réserver</a>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="stars"><b>★★★★★</b>4,9/5 · plus de 1 100 avis clients</div>
+      <h1>Ongles, sourcils & épilation, rue Sedaine</h1>
+      <p class="lead">Votre institut de beauté dans le 11e, à deux pas de Voltaire et de Bréguet-Sabin. Pose de vernis semi-permanent, manucure, épilation et sourcils, avec le soin du détail que nos clientes connaissent bien.</p>
+      <div class="cta"><a class="btn main" href="https://www.treatwell.fr/en/place/beaute-time/">Prendre rendez-vous</a><a class="btn line" href="#prestations">Nos prestations</a></div>
+    </div>
+    <div class="pic" role="img" aria-label="Illustration de trois flacons de vernis à ongles sur une étagère">
+      <svg viewBox="0 0 600 516" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e9e3"/><stop offset="1" stop-color="#ecd1c6"/></linearGradient>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#e2337a"/><stop offset=".6" stop-color="#c2185b"/><stop offset="1" stop-color="#7d0c39"/></linearGradient>
+          <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f2b8a8"/><stop offset=".6" stop-color="#dc9583"/><stop offset="1" stop-color="#b06a59"/></linearGradient>
+          <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#5a2a3a"/><stop offset=".6" stop-color="#3b1622"/><stop offset="1" stop-color="#1d0a10"/></linearGradient>
+          <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#3a3236"/><stop offset=".5" stop-color="#16121a"/><stop offset="1" stop-color="#000"/></linearGradient>
+        </defs>
+        <rect width="600" height="516" fill="url(#bg)"/>
+        <circle cx="470" cy="120" r="120" fill="#fff" opacity=".45"/>
+        <rect x="0" y="400" width="600" height="116" fill="#dcbcae"/>
+        <rect x="0" y="400" width="600" height="10" fill="#f6e6df"/>
+        <ellipse cx="160" cy="408" rx="70" ry="10" fill="#b48d7f" opacity=".6"/><ellipse cx="300" cy="408" rx="80" ry="11" fill="#b48d7f" opacity=".6"/><ellipse cx="440" cy="408" rx="70" ry="10" fill="#b48d7f" opacity=".6"/>
+        <rect x="140" y="160" width="40" height="80" rx="7" fill="url(#cap)"/><rect x="132" y="236" width="56" height="14" rx="4" fill="#f6e6df"/>
+        <rect x="278" y="104" width="44" height="100" rx="8" fill="url(#cap)"/><rect x="268" y="200" width="64" height="18" rx="4" fill="#f6e6df"/>
+        <rect x="420" y="160" width="40" height="80" rx="7" fill="url(#cap)"/><rect x="412" y="236" width="56" height="14" rx="4" fill="#f6e6df"/>
+        <g fill="#fff" opacity=".25"><rect x="146" y="168" width="7" height="62" rx="3"/><rect x="285" y="112" width="8" height="84" rx="4"/><rect x="426" y="168" width="7" height="62" rx="3"/></g>
+        <path d="M249 230 Q249 216 268 216 H332 Q351 216 351 230 V376 Q351 406 322 406 H278 Q249 406 249 376z" fill="url(#g1)"/>
+        <path d="M117 262 Q117 248 133 248 H187 Q203 248 203 262 V386 Q203 410 179 410 H141 Q117 410 117 386z" fill="url(#g2)"/>
+        <path d="M397 262 Q397 248 413 248 H467 Q483 248 483 262 V386 Q483 410 459 410 H421 Q397 410 397 386z" fill="url(#g3)"/>
+        <g class="shine" fill="#fff"><rect x="262" y="238" width="12" height="120" rx="6" opacity=".55"/><rect x="128" y="268" width="10" height="96" rx="5" opacity=".5"/><rect x="408" y="268" width="10" height="96" rx="5" opacity=".35"/></g>
+        <path d="M520 410 q8 30 0 52 q-8 14 -16 0 q-6 -22 16 -52z" fill="#c2185b"/>
+        <ellipse cx="512" cy="470" rx="22" ry="6" fill="#c2185b"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prestations">
+  <div class="wrap">
+    <h2>Nos prestations</h2>
+    <div class="grid">
+      <article class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="15" y="2" width="14" height="16" rx="3" fill="#1d1216"/><rect x="9" y="18" width="26" height="24" rx="7" fill="#c2185b"/><rect x="13" y="22" width="4" height="14" rx="2" fill="#fff" opacity=".5"/></svg>
+        <h3>Ongles</h3>
+        <ul><li>Pose de vernis semi-permanent</li><li>Manucure</li><li>Beauté des pieds</li></ul>
+        <a class="btn line" href="https://www.treatwell.fr/en/place/beaute-time/">Réserver</a>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26 Q22 8 40 26" fill="none" stroke="#1d1216" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="32" r="5" fill="#c2185b"/></svg>
+        <h3>Sourcils</h3>
+        <ul><li>Épilation et restructuration</li><li>Teinture</li></ul>
+        <a class="btn line" href="https://www.treatwell.fr/en/place/beaute-time/">Réserver</a>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 38 C10 20 34 20 34 6" fill="none" stroke="#c2185b" stroke-width="6" stroke-linecap="round"/><circle cx="10" cy="38" r="4" fill="#1d1216"/></svg>
+        <h3>Épilation</h3>
+        <ul><li>Visage</li><li>Jambes, aisselles, maillot</li></ul>
+        <a class="btn line" href="https://www.treatwell.fr/en/place/beaute-time/">Réserver</a>
+      </article>
+    </div>
+    <p class="note">Liste des prestations et tarifs à compléter avec l'institut avant la mise en ligne.</p>
+  </div>
+</section>
+
+<section class="band reviews" id="avis">
+  <div class="wrap">
+    <div class="big">4,9<small>/5</small></div>
+    <div>
+      <h2>Plus de 1 100 avis clients</h2>
+      <p>Nos clientes reviennent pour la qualité des poses, l'accueil et le soin apporté à chaque détail. Lisez leurs avis et réservez votre prochain rendez-vous en ligne.</p>
+      <a class="btn" href="https://www.treatwell.fr/en/place/beaute-time/">Voir les avis et réserver</a>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="acces">
+  <div class="wrap">
+    <div>
+      <h2>Nous trouver</h2>
+      <p><b>57 rue Sedaine, 75011 Paris</b><br>Métro Bréguet-Sabin (ligne 5) ou Voltaire (ligne 9)</p>
+      <p>Téléphone : <a href="tel:+33973545477">09 73 54 54 77</a></p>
+      <a class="btn main" href="https://www.treatwell.fr/en/place/beaute-time/">Prendre rendez-vous</a>
+    </div>
+    <div>
+      <h2>Horaires</h2>
+      <table class="hours"><tbody>
+        <tr><td>Lundi – Vendredi</td><td>À compléter</td></tr>
+        <tr><td>Samedi</td><td>À compléter</td></tr>
+        <tr><td>Dimanche</td><td>À compléter</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:Fraunces,serif;font-size:20px;color:#fff">Beauté Time</b><br>Institut de beauté · Paris 11e</div>
+    <div>57 rue Sedaine, 75011 Paris · 09 73 54 54 77</div>
+    <div style="opacity:.75;font-size:13px">Maquette non officielle.</div>
+  </div>
+</footer>
+</body>
+</html>
